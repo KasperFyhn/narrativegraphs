@@ -22,12 +22,17 @@ import { FocusEntitiesInfo } from '../../inspector/info/FocusEntitiesInfo';
 import { useSelectionContext } from '../../../contexts/SelectionContext';
 import { useCommunitiesContext } from '../../../contexts/CommunitiesContext';
 import { SubPanel } from '../../common/Panel';
+import { Community } from '../../../types/graph';
+
+const communityName = (c: Community): string => {
+  const labels = c.members.slice(0, 2).map((m) => m.label);
+  return labels.join(', ') + (c.members.length > 2 ? ', …' : '');
+};
 
 export const CommunitiesPanel: React.FC = () => {
   const { graphService } = useServiceContext();
-  const { query, setConnectionType, filter, setFocusEntities } =
-    useGraphQuery();
-  const { hasSelection } = useSelectionContext();
+  const { query, setConnectionType, filter } = useGraphQuery();
+  const { hasSelection, replaceFocus, addFocusGroup } = useSelectionContext();
   const {
     communities,
     setCommunities,
@@ -145,15 +150,31 @@ export const CommunitiesPanel: React.FC = () => {
                   maxVisible={8}
                   modalTitle="Community members"
                 />
-                <Button
-                  size="xs"
-                  mt={10}
-                  onClick={() =>
-                    setFocusEntities(c.members.map((m) => m.id.toString()))
-                  }
-                >
-                  Select
-                </Button>
+                <Group gap="xs" mt={10}>
+                  <Button
+                    size="xs"
+                    onClick={() =>
+                      replaceFocus(
+                        communityName(c),
+                        c.members.map((m) => m.id.toString()),
+                      )
+                    }
+                  >
+                    Replace focus
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant="light"
+                    onClick={() =>
+                      addFocusGroup(
+                        communityName(c),
+                        c.members.map((m) => m.id.toString()),
+                      )
+                    }
+                  >
+                    Add as group
+                  </Button>
+                </Group>
               </SubPanel>
             ))}
       </Stack>
