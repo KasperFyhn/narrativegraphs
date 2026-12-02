@@ -29,12 +29,10 @@ export const SelectionContextProvider: React.FC<
 
   const getEntityColor = (id: string | number, opacity = 1.0): string => {
     const entities = query.focusEntities || [];
-    const colorIndex = entities.indexOf(String(id));
-    if (colorIndex >= 0) {
-      const hue = (colorIndex * 137.5) % 360;
-      return `hsla(${hue}, 60%, 80%, ${opacity})`;
+    if (entities.includes(String(id))) {
+      return `hsla(0, 60%, 80%, ${opacity})`;
     } else {
-      return 'lightgray';
+      return `rgba(211, 211, 211, ${opacity})`; // lightgray
     }
   };
 
