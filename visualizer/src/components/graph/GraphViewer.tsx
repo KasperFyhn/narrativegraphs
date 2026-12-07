@@ -23,15 +23,15 @@ import { Box, Progress, Stack, Text } from '@mantine/core';
 export const GraphViewer: React.FC = () => {
   const { graphService } = useServiceContext();
 
-  const { query, filter, toggleFocusEntityId, addBlacklistedEntityId } =
-    useGraphQuery();
+  const { query, filter, addBlacklistedEntityId } = useGraphQuery();
 
   const { options, layoutPrecision } = useGraphOptionsContext();
   const layoutPrecisionRef = useRef(layoutPrecision);
   useEffect(() => {
     layoutPrecisionRef.current = layoutPrecision;
   }, [layoutPrecision]);
-  const { setHasSelection, getEntityColor } = useSelectionContext();
+  const { setHasSelection, getEntityColor, toggleFocusEntity } =
+    useSelectionContext();
 
   const [selectedNode, setSelectedNode] = useState<Node>();
   const [selectedEdge, setSelectedEdge] = useState<Edge>();
@@ -137,7 +137,7 @@ export const GraphViewer: React.FC = () => {
     doubleClick: ({ nodes }) => {
       if (nodes.length === 0) return;
       const node: string = nodes.map((v: number) => v.toString())[0];
-      toggleFocusEntityId(node);
+      toggleFocusEntity(node);
     },
     hold: ({ nodes }) => {
       if (nodes.length === 0) return;
